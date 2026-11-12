@@ -141,7 +141,7 @@ M.check = function()
   -- {xxx}: cyan Identifier
   -- `xxx`: blue Special
   -- <xxx>: SpecialChar
-  health.start("vimdoc highlight, `eg`:")
+  health.start("vimdoc highlights")
   health.ok("<SpecialChar>, `Special`, |Underlined|, {Identifier}")
 
   -- command line tools
