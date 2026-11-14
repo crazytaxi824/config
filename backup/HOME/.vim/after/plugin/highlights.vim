@@ -1,6 +1,9 @@
 vim9script
 
 ## NOTE: 必须先加载 colorscheme, 否则以下 highlight 设置可能无效.
+## :echo synIDattr(synID(line("."), col("."), 1), "name")   查看 syntax highlight under cursor
+## :echo synIDattr(synIDtrans(synID(line("."), col("."), 1)), "name")   看最终定义组
+## :echo synIDattr(synID(line('.'), col('.'), 1), 'name') . ' -> ' . synIDattr(synIDtrans(synID(line('.'), col('.'), 1)), 'name')
 
 # CursorLine
 hi clear CursorLine
@@ -71,7 +74,7 @@ hi Directory ctermfg=81 guifg=#9CDCFE cterm=bold gui=bold
 hi Keyword ctermfg=74 guifg=#569CD6
 hi Function ctermfg=78 guifg=#DCDCAA
 hi Type ctermfg=79 guifg=#4EC9B0
-hi! link Identifier Normal
+hi Identifier ctermfg=81 guifg=#9CDCFE
 hi Constant ctermfg=75 guifg=#4FC1FF
 
 hi Conditional ctermfg=213 guifg=#FF87FF
