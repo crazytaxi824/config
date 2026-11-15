@@ -40,8 +40,8 @@
   },
   {
     "cmds": [
-      "gdlint",
-      "gdformat"
+      "gdformat",
+      "gdlint"
     ],
     "name": "gdtoolkit",
     "version": "4.5.0"
@@ -125,7 +125,7 @@
       "prettier"
     ],
     "name": "prettier",
-    "version": "3.10.0"
+    "version": "3.10.1"
   },
   {
     "cmds": [

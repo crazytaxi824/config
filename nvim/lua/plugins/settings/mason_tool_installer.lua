@@ -82,10 +82,14 @@ vim.api.nvim_create_user_command("MasonMyRecords", function(params)
   ---@type MyMasonTool[]
   local records = {}
   for _, pkg in ipairs(pkgs) do
+    -- sort cmds list, 保证 json 序列化的顺序
+    local sorted_cmds = vim.tbl_keys(pkg.spec.bin)
+    table.sort(sorted_cmds)
+
     table.insert(records, {
       name = pkg.name,  -- mason name
       lspconfig = pkg.spec.neovim and pkg.spec.neovim.lspconfig,  -- lspconfig name
-      cmds = vim.tbl_keys(pkg.spec.bin),
+      cmds = sorted_cmds,
       version = pkg:get_installed_version(),
     })
   end
