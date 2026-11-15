@@ -40,8 +40,8 @@
   },
   {
     "cmds": [
-      "gdformat",
-      "gdlint"
+      "gdlint",
+      "gdformat"
     ],
     "name": "gdtoolkit",
     "version": "4.5.0"
@@ -125,7 +125,7 @@
       "prettier"
     ],
     "name": "prettier",
-    "version": "3.9.10"
+    "version": "3.10.0"
   },
   {
     "cmds": [
@@ -133,7 +133,7 @@
     ],
     "lspconfig": "pyrefly",
     "name": "pyrefly",
-    "version": "1.4.0"
+    "version": "1.4.1"
   },
   {
     "cmds": [
@@ -141,7 +141,7 @@
     ],
     "lspconfig": "ruff",
     "name": "ruff",
-    "version": "0.17.3"
+    "version": "0.17.5"
   },
   {
     "cmds": [
@@ -179,14 +179,14 @@
     ],
     "lspconfig": "tombi",
     "name": "tombi",
-    "version": "v1.10.0"
+    "version": "v1.11.2"
   },
   {
     "cmds": [
       "tree-sitter"
     ],
     "name": "tree-sitter-cli",
-    "version": "v0.27.1"
+    "version": "v0.27.2"
   },
   {
     "cmds": [
@@ -194,7 +194,7 @@
     ],
     "lspconfig": "ty",
     "name": "ty",
-    "version": "0.0.97"
+    "version": "0.0.104"
   },
   {
     "cmds": [
@@ -206,12 +206,12 @@
   },
   {
     "cmds": [
-      "uvw",
       "uv",
+      "uvw",
       "uvx"
     ],
     "name": "uv",
-    "version": "0.13.7"
+    "version": "0.13.8"
   },
   {
     "cmds": [
