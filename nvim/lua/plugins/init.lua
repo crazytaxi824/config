@@ -376,7 +376,8 @@ local plugins = {
     end,
 
     config = function()
-      local css_path = vim.fn.stdpath("config") .. "/lua/plugins/settings/my_markdown.css"
+      -- 根据 markdown template css 渲染页面
+      local css_path = vim.fn.stdpath("config") .. "/lua/plugins/settings/my_md_template.css"
       if vim.uv.fs_stat(css_path) then
         vim.g.mkdp_markdown_css = css_path
       end
