@@ -51,7 +51,7 @@
       "goimports"
     ],
     "name": "goimports",
-    "version": "v0.52.0"
+    "version": "v0.53.0"
   },
   {
     "cmds": [
@@ -80,7 +80,7 @@
     ],
     "lspconfig": "gopls",
     "name": "gopls",
-    "version": "v0.23.0"
+    "version": "v0.24.0"
   },
   {
     "cmds": [
@@ -179,7 +179,7 @@
     ],
     "lspconfig": "tombi",
     "name": "tombi",
-    "version": "v1.11.2"
+    "version": "v1.11.3"
   },
   {
     "cmds": [
@@ -194,7 +194,7 @@
     ],
     "lspconfig": "ty",
     "name": "ty",
-    "version": "0.0.104"
+    "version": "0.0.105"
   },
   {
     "cmds": [
@@ -202,7 +202,7 @@
     ],
     "lspconfig": "ts_ls",
     "name": "typescript-language-server",
-    "version": "6.0.3"
+    "version": "6.1.0"
   },
   {
     "cmds": [
@@ -211,7 +211,7 @@
       "uvx"
     ],
     "name": "uv",
-    "version": "0.13.8"
+    "version": "0.13.9"
   },
   {
     "cmds": [
