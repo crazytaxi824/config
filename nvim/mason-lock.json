@@ -87,7 +87,7 @@
       "gotests"
     ],
     "name": "gotests",
-    "version": "v1.9.0"
+    "version": "v1.10.0"
   },
   {
     "cmds": [
@@ -133,7 +133,7 @@
     ],
     "lspconfig": "pyrefly",
     "name": "pyrefly",
-    "version": "1.4.1"
+    "version": "1.5.1"
   },
   {
     "cmds": [
@@ -141,7 +141,7 @@
     ],
     "lspconfig": "ruff",
     "name": "ruff",
-    "version": "0.17.5"
+    "version": "0.17.6"
   },
   {
     "cmds": [
@@ -155,7 +155,7 @@
       "sql-formatter"
     ],
     "name": "sql-formatter",
-    "version": "15.9.0"
+    "version": "15.10.0"
   },
   {
     "cmds": [
@@ -194,7 +194,7 @@
     ],
     "lspconfig": "ty",
     "name": "ty",
-    "version": "0.0.105"
+    "version": "0.0.115"
   },
   {
     "cmds": [
