@@ -228,7 +228,7 @@ local plugins = {
 
   {
     "nvimtools/none-ls.nvim",
-    commit = "0b28189",
+    commit = "838f6f9",
     config = function() require("lsp.null_ls") end,
     dependencies = { "nvim-lua/plenary.nvim" },
 
@@ -354,7 +354,7 @@ local plugins = {
   {
     "lewis6991/gitsigns.nvim",
     -- version = "v2.*",
-    commit = "c0862d3",
+    commit = "8ea60d7",
     config = function() require("plugins.settings.git_signs") end,
     dependencies = { "folke/trouble.nvim" },
 
