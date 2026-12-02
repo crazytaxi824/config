@@ -58,11 +58,13 @@ dap.configurations.python = {
   {
     -- The first three options are required by nvim-dap
     name = "nvim-dap(debugpy): Python file",
-    type = "python", -- VVI: dap.adapters.{python} 名字要对应
+    type = "python", -- VVI: 和上面的 dap.adapters.{python} 名字对应
     request = "launch",
 
     -- Options below are for debugpy, see https://github.com/microsoft/debugpy/wiki/Debug-configuration-settings for supported options
     program = "${file}", -- This configuration will launch the current file if used.
+
+    -- VVI: 这里的 pythonPath 会被上面的 dap.adapters.python 读取 {config.pythonPath}
     pythonPath = function()
       -- debugpy supports launching an application with a different interpreter then the one used to launch debugpy itself.
       local py_paths = vim.fs.find({'.venv/bin/python3'}, {
