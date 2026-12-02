@@ -59,8 +59,9 @@ local function open_new_tab_for_debug()
   -- if debug tab NOT exist, open a new tab for debug.
   vim.api.nvim_open_tabpage(0, true, {})
 
-  -- 标记该 tab.
+  -- 标记该 tab
   vim.t[tabvar_dap] = vim.api.nvim_get_current_win()
+  vim.t["my_tabname"] = "debug"
 end
 
 local function close_debug_tab()
