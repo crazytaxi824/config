@@ -78,7 +78,14 @@ dap.configurations.python = {
         Notify({"'.venv/bin/python3' is missing"}, vim.log.levels.ERROR)
         return
       end
-      return py_paths[1]
+
+      local py_path = py_paths[1]
+      if vim.fn.executable(py_path) == 0 then
+        Notify({"'.venv/bin/python3' is Not executable"}, vim.log.levels.ERROR)
+        return
+      end
+
+      return py_path
     end,
   },
 }
