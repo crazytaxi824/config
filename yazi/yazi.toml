@@ -20,8 +20,11 @@ prepend_previewers = [
 	{ url = "*.{pages,numbers,key}",  run = "no-preview" },
 	{ url = "*.{zip,tar,gtar,rar,7z,gz,xz,bz2,zst,tgz,txz,dmg}", run = "no-preview" },
 
+	# 解决 m4a 容易被识别成 video/mp4 的问题.
+	{ url = "*.m4a",  run = "no-preview" },
+
 	# --- 根据文件类型 ---
 	{ mime = "application/pdf",  run = 'no-preview' },
 	{ mime = "audio/*",          run = 'no-preview' },
-	{ mime = "video/*",          run = 'no-preview' },
+	# { mime = "video/*",          run = 'no-preview' },
 ]
