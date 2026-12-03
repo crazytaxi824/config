@@ -13,7 +13,75 @@ trouble.setup({
 
   modes = {
     symbols = {
-      win = { position = "right", size={width=40}, },
+      win = {
+        position = "right",
+        size = { width = 40 },
+      },
+      filter = {
+        any = {
+          kind = {
+            "Constant",
+            "Variable",
+
+            "Module",
+            "Namespace",
+            "Package",
+
+            "Class",
+            "Struct",
+            "Interface",
+            "Enum",
+
+            "Field",
+            "Property",
+
+            "Method",
+            "Function",
+            "Constructor",
+
+            "Trait",
+          },
+        },
+      },
+    },
+  },
+
+  icons = {
+    kinds = {
+      Array         = " ",
+      Boolean       = "󰨙 ",
+
+      Variable      = Nerd_icons.cmp_kind.Variable.icon,
+      Constant      = Nerd_icons.cmp_kind.Constant.icon,
+
+      Class         = Nerd_icons.cmp_kind.Class.icon,
+      Struct        = Nerd_icons.cmp_kind.Struct.icon,
+      Interface     = Nerd_icons.cmp_kind.Interface.icon,
+      TypeParameter = Nerd_icons.cmp_kind.TypeParameter.icon,
+      Object        = Nerd_icons.cmp_kind.Class.icon,
+
+      Enum          = Nerd_icons.cmp_kind.Enum.icon,
+      EnumMember    = Nerd_icons.cmp_kind.EnumMember.icon,
+      Field         = Nerd_icons.cmp_kind.Field.icon,
+      Property      = Nerd_icons.cmp_kind.Property.icon,
+
+      Method        = Nerd_icons.cmp_kind.Method.icon,
+      Function      = Nerd_icons.cmp_kind.Function.icon,
+      Constructor   = Nerd_icons.cmp_kind.Constructor.icon,
+
+      Key           = Nerd_icons.cmp_kind.Keyword.icon,
+      Module        = Nerd_icons.cmp_kind.Module.icon,
+      Package       = Nerd_icons.cmp_kind.Module.icon,
+      Namespace     = Nerd_icons.cmp_kind.Module.icon,
+
+      Operator      = Nerd_icons.cmp_kind.Operator.icon,
+
+      Null          = " ",
+      String        = Nerd_icons.cmp_kind.Text.icon,
+      Number        = "󰎠 ",
+
+      File          = Nerd_icons.cmp_kind.File.icon,
+      Event         = Nerd_icons.cmp_kind.Event.icon,
     },
   },
 })
