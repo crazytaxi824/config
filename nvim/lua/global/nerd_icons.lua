@@ -37,33 +37,33 @@ Nerd_icons = {
   -- `:lua vim.print(vim.lsp.protocol.CompletionItemKind)`
   ---@type table<string, { text: string, icon: string }>
   cmp_kind = {
-    Keyword     = { text="keywd",  icon="" },  --  
-    Text        = { text="text",   icon="" },  --   󰊄  
-    Module      = { text="module", icon="" },  -- 󰮄     -- eg: import [module]
-    Method      = { text="method", icon="󰊕" },  -- 󰆧 󰡱 
-    Function    = { text="func",   icon="󰊕" },
-    Constructor = { text="constr", icon="󰊕" },
-    Variable    = { text="var",    icon="󰫧" },  --  󰫧
-    Constant    = { text="const",  icon="󰫧" },
-    Class       = { text="class",  icon="" },  -- NOTE: golang 只有 "Type" 没有 "Class", eg: int; typescript 只有 "Class" 没有 "Type"
-    Struct      = { text="struct", icon="" },  --     -- typescript 没有 "Struct"
-    Interface   = { text="iface",  icon="" },  -- 󰡀 󱘖 󰴽 󰌹 󱐥 
-    Field       = { text="field",  icon="" },
-    Property    = { text="prop",   icon="" },
-    Enum        = { text="enum",   icon="󰨾" },  -- 󰝖 󰨾 󰅪
-    EnumMember  = { text="enum",   icon="󰨾" },
-    Folder      = { text="/dir~",  icon="" },
-    File        = { text="/file~", icon="" },
-    Snippet     = { text="snip",   icon="" },
-    Operator    = { text="op",     icon="󱓉" },  -- 󱓉 󰾞 
-    Unit        = { text="unit",   icon="󰺾" },  -- 󰺾   󰳂  -- eg: css 中(长度, 时间 ...)单位, eg: px, rem, ms
-    Value       = { text="value",  icon="󰎠" },  -- 󱀍  󰎠   󰗀  -- eg: yaml schema, css 中提供的可选值
+    Keyword     = { text="keywd",  icon=" " },  --   
+    Text        = { text="text",   icon=" " },  --     󰊄  
+    Module      = { text="module", icon=" " },  --     󰮄  -- eg: import [module]
+    Method      = { text="method", icon="󰊕 " },  --  󰆧 󰡱 󰊕
+    Function    = { text="func",   icon="󰊕 " },
+    Constructor = { text="constr", icon="󰊕 " },  --  
+    Variable    = { text="var",    icon="󰫧 " },  -- 󰫧 󰀫
+    Constant    = { text="const",  icon="󰫧 " },  -- 󰏿 
+    Class       = { text="class",  icon=" " },  -- golang 只有 "Type" 没有 "Class", eg: int; typescript 只有 "Class" 没有 "Type"
+    Struct      = { text="struct", icon=" " },  --     -- typescript 没有 "Struct"
+    Interface   = { text="iface",  icon=" " },  --   󰡀 󱘖 󰴽 󰌹 󱐥 
+    Field       = { text="field",  icon=" " },
+    Property    = { text="prop",   icon=" " },
+    Enum        = { text="enum",   icon=" " },  -- 󰘦 󰨾  󰅪  
+    EnumMember  = { text="enum",   icon=" " },  -- 󰘦 󰨾   
+    Value       = { text="value",  icon=" " },  --  󱀍  󰎠   󰗀  -- eg: yaml schema, css 中提供的可选值
+    Folder      = { text="/dir~",  icon=" " },
+    File        = { text="/file~", icon=" " },
+    Snippet     = { text="snip",   icon=" " },
+    Operator    = { text="op",     icon=" " },  -- 󱓉 󰾞 
+    Unit        = { text="unit",   icon=" " },  --  󰺾   󰳂  -- eg: css 中(长度, 时间 ...)单位, eg: px, rem, ms
 
     -- 不常用
-    TypeParameter = { text="tparam", icon="" },  --   -- "type"
-    Color         = { text="color",  icon="󰸌" },  -- 󰸌 󰏘 󱥚 󱍜 󰢵
-    Reference     = { text="ref",    icon="" },  -- 󰌹  
-    Event         = { text="event",  icon="" },  -- 󰃯   󰧓 󰸗
+    TypeParameter = { text="tparam", icon=" " },  --   󰊄 -- "type"
+    Color         = { text="color",  icon=" " },  -- 󰸌 󰏘  󱥚 󱍜 󰢵
+    Reference     = { text="ref",    icon=" " },  --  󰌹  
+    Event         = { text="event",  icon=" " },  --  󰃯   󰧓 󰸗
   },
 
   -- ▗▄▖  ▄▄▄  ┌─┐  ╭─╮  ╔═╗
