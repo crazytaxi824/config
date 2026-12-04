@@ -114,9 +114,9 @@ end
 function WinbarFormatterItem:partial(width, mode, focused)
   local suffix = mode == 'suffix'
 
-  local components, item_width = self:parse_item_to_components(focused)
+  local comps, item_width = self:parse_item_to_components(focused)
   if width >= item_width then
-    return components
+    return comps
   end
 
   ---@type WinbarFormatterItemComponent[]
@@ -133,13 +133,13 @@ function WinbarFormatterItem:partial(width, mode, focused)
 
   local iter_start, iter_end, iter_step
   if suffix then
-    iter_start, iter_end, iter_step = #components, 1, -1  -- 倒序
+    iter_start, iter_end, iter_step = #comps, 1, -1  -- 倒序
   else
-    iter_start, iter_end, iter_step = 1, #components, 1   -- 顺序
+    iter_start, iter_end, iter_step = 1, #comps, 1   -- 顺序
   end
 
   for i = iter_start, iter_end, iter_step do
-    local comp = components[i]
+    local comp = comps[i]
 
     local comp_width = vim.fn.strdisplaywidth(comp.content)
     if remain_width >= comp_width then
@@ -161,8 +161,8 @@ end
 
 
 ---@param focused boolean
----@return WinbarFormatterItemComponent[]
----@return integer width  item width: including a trailing space
+---@return WinbarFormatterItemComponent[] comps
+---@return integer item_width  including a trailing space
 function WinbarFormatterItem:parse_item_to_components(focused)
   ---@type WinbarFormatterItemComponent[]
   local components = {}

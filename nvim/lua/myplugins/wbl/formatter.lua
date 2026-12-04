@@ -204,33 +204,33 @@ local function reduce_items_to_display(fmt_items, win_width, active_buf_idx, foc
 
   -- 优先填充左侧
   for i = active_buf_idx, 1, -1 do
-    local comp, i_width = fmt_items[i]:parse_item_to_components(focused)
-    comp_width = comp_width + i_width
+    local comps, item_width = fmt_items[i]:parse_item_to_components(focused)
+    comp_width = comp_width + item_width
 
     -- 'win_width - 4' 是为了给 '<', '>' 留出位置
     if comp_width > win_width - 4 then
-      comp_width = comp_width - i_width  -- 还原 width
+      comp_width = comp_width - item_width  -- 还原 width
       p_item_idx = i
       break
     end
 
-    table.insert(components, 1, comp)
+    table.insert(components, 1, comps)
   end
 
   -- 填充右侧
   if not p_item_idx then
     for i = active_buf_idx+1, #fmt_items, 1 do
-      local comp, i_width = fmt_items[i]:parse_item_to_components(focused)
-      comp_width = comp_width + i_width
+      local comps, item_width = fmt_items[i]:parse_item_to_components(focused)
+      comp_width = comp_width + item_width
 
       -- 'win_width - 4' 是为了给 '<', '>' 留出位置
       if comp_width > win_width - 4 then
-        comp_width = comp_width - i_width  -- 还原 width
+        comp_width = comp_width - item_width  -- 还原 width
         p_item_idx = i
         break
       end
 
-      table.insert(components, comp)
+      table.insert(components, comps)
     end
   end
 
