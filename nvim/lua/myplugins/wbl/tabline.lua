@@ -27,13 +27,8 @@ function M.custom_tabline()
     local fg_hl = i == current and "%#TabLineSel#" or "%#TabLine#"
     local bg_hl = i == current and "%#TabLineSelFill#" or "%#TabLineFill#"
 
-    result[i] = bg_hl .. "%="
-      .. fg_hl
-      .. "%" .. i .. "T  "   -- 开始 Tab N 的可点击区域
-      .. i .. tab_name       -- 显示文本
-      .. "  %T"              -- 结束可点击区域
-      .. bg_hl
-      .. "%="
+    -- %iT text %T 是可点击区域
+    result[i] = string.format("%s%%=%s%%%dT  %d%s  %%T%s%%=", bg_hl, fg_hl, i, i, tab_name, bg_hl)
 
     if i < #tabs then
       if i+1 ~= current and i~=current then
