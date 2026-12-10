@@ -15,14 +15,24 @@ vim.lsp.handlers[ms.textDocument_rename] = function(err, result, ctx, config)
     -- 旧 lsp response 格式
     local changes = result.changes or {}
     for uri, _ in pairs(changes) do
-      affected_bufs[vim.uri_to_bufnr(uri)] = true
+      if vim.fn.has("nvim-0.13") == 1 then
+        affected_bufs[vim.uri.to_buf(uri)] = true
+      else
+        ---@diagnostic disable-next-line: deprecated in neovim 0.13+
+        affected_bufs[vim.uri_to_bufnr(uri)] = true
+      end
     end
 
     -- 新 lsp response 格式
     local document_changes = result.documentChanges or {}
     for _, change in ipairs(document_changes) do
       if change.textDocument then
-        affected_bufs[vim.uri_to_bufnr(change.textDocument.uri)] = true
+        if vim.fn.has("nvim-0.13") == 1 then
+          affected_bufs[vim.uri.to_buf(change.textDocument.uri)] = true
+        else
+          ---@diagnostic disable-next-line: deprecated in neovim 0.13+
+          affected_bufs[vim.uri_to_bufnr(change.textDocument.uri)] = true
+        end
       end
     end
 
