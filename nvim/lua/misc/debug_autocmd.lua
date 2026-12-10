@@ -148,7 +148,7 @@ __Debug.Autocmd = function(events)
         curr_win = vim.api.nvim_get_current_win(),
         curr_buf = vim.api.nvim_get_current_buf(),
       }
-      print(vim.json.encode(curr), vim.json.encode(args))
+      print(vim.json.encode(curr, { sort_keys=true }), vim.json.encode(args, { sort_keys=true }))
       if args.event == "VimLeave" then
         vim.fn.getchar()  -- pause neovim before VimLeave
       end
