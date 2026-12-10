@@ -15,6 +15,12 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export EDITOR=nvim  # EDITOR editor should be able to work without use of "advanced" terminal functionality.
 export VISUAL=$EDITOR  # VISUAL editor could be a full screen editor as vi or emacs.
 
+# ulimit -n 设计的初衷, 是防止多用户服务器上的某个恶意用户或写死循环的 Bug 程序,
+# 通过疯狂打开文件把整台机器的全局句柄池 (fs.file-max) 耗尽.
+# Hard limit default is unlimited
+# Soft limit default is 256 (Linux limit is 65536), too low for neovim 0.13+
+ulimit -Sn 65536
+
 # 加载顺序重要
 source "$XDG_CONFIG_HOME/zsh_config/env.zsh"
 source "$XDG_CONFIG_HOME/zsh_config/options.zsh"
