@@ -35,7 +35,6 @@ return {
       local py_paths = vim.fs.find({'.venv/bin/python3'}, {
         upward = true,
         stop = vim.env.HOME,
-        type = "file",
         limit = 1,
       })
       if #py_paths >= 1 then

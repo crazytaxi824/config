@@ -7,7 +7,6 @@ local function venv(filepath)
     path = vim.fs.dirname(vim.fs.abspath(filepath)),
     upward = true,
     stop = vim.env.HOME,
-    type = "file",
     limit = 1,
   })
   if #py_paths < 1 then

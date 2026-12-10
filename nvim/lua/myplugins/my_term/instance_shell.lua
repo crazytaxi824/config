@@ -13,7 +13,6 @@ local function python_env(term_id)
   local py_venv = vim.fs.find({ '.venv/bin/activate' }, {
     upward = true,
     stop = vim.env.HOME,
-    type = "file",
     limit = 1,
   })
   if #py_venv < 1 then

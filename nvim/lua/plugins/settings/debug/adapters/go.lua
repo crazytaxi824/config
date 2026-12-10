@@ -15,15 +15,12 @@ local cache_vscode_debug_path
 -- https://codeberg.org/mfussenegger/nvim-dap/wiki/Debug-Adapter-installation#go
 -- 插件 https://github.com/golang/vscode-go
 -- 使用 vscode 插件运行 debug, vscode extension 位置 "~/.vscode/extensions/golang.go-0.46.1/dist/debugAdapter.js"
---
----@return string[] filepath
 local function find_vscode_extension()
   return vim.fs.find(function(name, path)
     return name == 'debugAdapter.js' and path:match('~/%.vscode/extensions/golang.*/dist')
   end, {
     path = "~/.vscode/extensions",
     limit = math.huge, -- NOTE: no limit
-    type = "file",
   })
 end
 
