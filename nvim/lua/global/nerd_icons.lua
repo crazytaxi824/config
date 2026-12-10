@@ -43,7 +43,7 @@ Nerd_icons = {
     Method      = { text="method", icon="󰊕 " },  --  󰆧 󰡱 󰊕
     Function    = { text="func",   icon="󰊕 " },
     Variable    = { text="var",    icon="󰫧 " },  -- 󰫧  󰀫 󰥣
-    Constant    = { text="const",  icon="󰯳 " },  -- 󰯳 󰯹  π 󰏿 𝑒
+    Constant    = { text="const",  icon=" " },  --  󰯳 󰯲  π 󰏿 𝑒
     Class       = { text="class",  icon=" " },  -- golang 只有 "Type" 没有 "Class", eg: int; typescript 只有 "Class" 没有 "Type"
     Struct      = { text="struct", icon=" " },  --     -- typescript 没有 "Struct"
     Interface   = { text="iface",  icon=" " },  --   󰡀 󱘖 󰴽 󰌹 󱐥 
