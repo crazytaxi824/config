@@ -11,9 +11,9 @@ local _, luasnip = pcall(require, "luasnip")
 -- 显示 group 1 的时候不会显示 group 2 的内容; 显示 group 2 的时候不会显示 group 1 的内容.
 local function sources()
   local sl = {
-    { name = "nvim_lsp" },  -- "hrsh7th/cmp-nvim-lsp"
-    { name = "path" },  -- "hrsh7th/cmp-path"
-    { name = "buffer", max_item_count = 3 }, -- "hrsh7th/cmp-buffer", 最多显示 n 条.
+    { name = "nvim_lsp", priority = 600 },  -- "hrsh7th/cmp-nvim-lsp"
+    { name = "path", priority = 100 },  -- "hrsh7th/cmp-path"
+    { name = "buffer", max_item_count = 3, priority = 50 }, -- "hrsh7th/cmp-buffer", 最多显示 n 条.
   }
 
   -- "saadparwaiz1/cmp_luasnip" -> "L3MON4D3/LuaSnip"
@@ -24,7 +24,8 @@ local function sources()
   --{ name = 'ultisnips' },  -- For ultisnips users  -- "SirVer/ultisnips" python
   -- }}}
   if luasnip then
-    table.insert(sl, { name = "luasnip", max_item_count = 3, priority = 999 })
+    -- insert 到 sources 最前面
+    table.insert(sl, 1, { name = "luasnip", max_item_count = 3, priority = 999 })
   end
 
   return sl
