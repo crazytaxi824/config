@@ -141,6 +141,7 @@ if vim.fn.has("nvim-0.13") == 1 then
   update_events = {"BufWritePost", "FileChangedShellPost"}
 end
 
+-- replace "BufModifiedSet" event in neovim 0.13+
 vim.api.nvim_create_autocmd('OptionSet', {
   group = gid,
   pattern = "modified",
