@@ -88,7 +88,7 @@ which_key.setup({
     -- presets 是 which-key 预设好的 keymap. 虽然和系统快捷键功能一样,
     -- 但是进行了二次绑定, 所以会覆盖 keymaps.lua 中的设置.
     presets = {
-      operators = false,  -- 不显示 'c', 'd', 'r', 'y', 'v', '<', '>'  ...
+      operators = true,  -- 在左下角显示 'c', 'd', 'y', '<', '>'  ... 的作用
       -- motions = true,   -- 'g', 例如: 'gg', 'ge' ...
       -- text_objects = true,  -- 'a' - around, 'i' - inside.
       -- windows = true,  -- <c-w>
