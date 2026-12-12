@@ -400,14 +400,14 @@ vim.opt.fillchars = { fold=' ', diff=' ', vert=Nerd_icons.separator }
 
 vim.api.nvim_create_user_command('ToggleChars', function()
   local lcs = vim.opt_local.listchars:get()
-  if not lcs['lead'] then
-    vim.opt.listchars = listchars_rich
-    vim.notify("'listchars' & 'fillchars': Enabled")
-  else
+  if lcs and lcs["lead"] then
     vim.opt.listchars = listchars_orig
-    vim.notify("'listchars' & 'fillchars': Disabled")
+    vim.notify("'listchars' & 'fillchars': Fewer")
+  else
+    vim.opt.listchars = listchars_rich
+    vim.notify("'listchars' & 'fillchars': More")
   end
-end, {bang=true, bar=true})
+end, { bang=true, bar=true })
 
 -- fold 设置 -------------------------------------------------------------------------------------- {{{
 -- VVI: 不要设置 foldmethod=syntax, 会严重拖慢文件切换速度. eg: jump to definition.
