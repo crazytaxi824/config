@@ -291,7 +291,7 @@ end
 -- }}}
 
 -- mode -> Normal 时, 终止 vim.snippet 的 jump()
-local unlink_group = vim.api.nvim_create_augroup( 'my_unlink_snippet_cmp', {clear = true})
+local unlink_group = vim.api.nvim_create_augroup( 'my_unlink_snippet_cmp', { clear = true })
 vim.api.nvim_create_autocmd("ModeChanged", {
   group = unlink_group,
   pattern = {'s:n'},  -- 'Select' -> 'Normal' mode

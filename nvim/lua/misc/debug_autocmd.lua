@@ -43,7 +43,7 @@
 --   BufEnter 每次 buffer 切换的时候. FileType 触发的情况 & hidden -> display 的时候.
 
 ---@type integer|nil
-local augroup_id
+local gid
 
 local vim_events = { "VimEnter", "VimLeave", "VimLeavePre", "VimResized", "VimResume", "VimSuspend" }
 
@@ -79,9 +79,9 @@ local term_events = { "TermOpen", "TermClose", "TermEnter", "TermLeave", "TermRe
 ---@param events string[]
 __Debug.Autocmd = function(events)
   if vim.list_contains(events, "off") then
-    if augroup_id then
-      vim.api.nvim_del_augroup_by_id(augroup_id)
-      augroup_id = nil
+    if gid then
+      vim.api.nvim_del_augroup_by_id(gid)
+      gid = nil
     end
 
     vim.notify("debug autocmd events: Disabled")
@@ -139,9 +139,9 @@ __Debug.Autocmd = function(events)
   end
 
   -- 开启 autocmd
-  augroup_id = vim.api.nvim_create_augroup('my_autocmd_debug', { clear = true })
+  gid = vim.api.nvim_create_augroup('my_autocmd_debug', { clear = true })
   vim.api.nvim_create_autocmd(valid_events, {
-    group = augroup_id,
+    group = gid,
     pattern = {"*"},
     callback = function(args)
       local curr = {

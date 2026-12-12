@@ -10,9 +10,9 @@ local M = {}
 function M.autocmd_callback(term, term_bufnr)
   -- 关闭 terminal window 之后再打开时触发 BufWinEnter, 但不会触发 TermOpen.
   -- buffer 离开所有 window 才会触发 BufWinLeave.
-  local g_id = vim.api.nvim_create_augroup('my_term_#buf:' .. term_bufnr, {clear=true})
+  local gid = vim.api.nvim_create_augroup('my_term_#buf:' .. term_bufnr, { clear=true })
   vim.api.nvim_create_autocmd({"BufWinEnter", "BufWinLeave"}, {
-    group = g_id,
+    group = gid,
     buffer = term_bufnr,
     callback = function(args)
       if args.event == "BufWinEnter" then
@@ -41,7 +41,7 @@ function M.autocmd_callback(term, term_bufnr)
 
   -- buffer 被 wipeout 的时候自动 jobstop(), 同时 remove terminal object from my_term cache.
   vim.api.nvim_create_autocmd("BufWipeout", {
-    group = g_id,
+    group = gid,
     once = true,
     buffer = term_bufnr,
     callback = function(args)
@@ -51,7 +51,7 @@ function M.autocmd_callback(term, term_bufnr)
         g.delete_TermPost(term.id)  -- remove from cache
       end
 
-      vim.api.nvim_del_augroup_by_id(g_id)
+      vim.api.nvim_del_augroup_by_id(gid)
     end,
     desc = "my_term: jobstop() when buffer wipeout",
   })

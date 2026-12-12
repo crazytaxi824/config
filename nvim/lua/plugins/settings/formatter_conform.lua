@@ -71,9 +71,9 @@ end
 
 -- auto format ------------------------------------------------------------------------------------
 local function auto_format()
-  local g_id = vim.api.nvim_create_augroup('my_auto_format', {clear=true})
+  local gid = vim.api.nvim_create_augroup('my_auto_format', { clear=true })
   vim.api.nvim_create_autocmd("BufWritePre", {
-    group = g_id,
+    group = gid,
     pattern = {"*"},
     callback = function(args)
       -- NOTE: 以下文件类型不执行 auto format, 需要手动执行 :Format 命令
@@ -90,7 +90,7 @@ local function auto_format()
     end,
     desc = "conform: format file while saving",
   })
-  return g_id
+  return gid
 end
 
 -- enable auto_format by default.

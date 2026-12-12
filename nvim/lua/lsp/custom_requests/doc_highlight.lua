@@ -176,12 +176,12 @@ end
 ---@param bufnr integer
 M.setup = function(client, bufnr)
   -- VVI: 这里必须使用 augroup, 否则在 `:LspRestart` 的情况下会叠加多个 autocmd.
-  local group_id = vim.api.nvim_create_augroup("my_documentHighlight_#buf:"..bufnr, { clear=true })
+  local gid = vim.api.nvim_create_augroup("my_documentHighlight_#buf:"..bufnr, { clear=true })
 
   -- CursorHold 时, 如果没有超出 range 则不发送 documentHighlight 请求,
   -- 如果超出 range 则重新发送 documentHighlight 并 highlight references
   vim.api.nvim_create_autocmd({"CursorHold", "CursorHoldI"}, {
-    group = group_id,
+    group = gid,
     buffer = bufnr,  -- 对指定 buffer 有效
     callback = function(args)
       if last_results.bufnr == bufnr and cursor_inside_buf_ranges(bufnr) then
@@ -204,7 +204,7 @@ M.setup = function(client, bufnr)
 
   -- cursor 离开 documentHighlight word 时清除 references highlight
   vim.api.nvim_create_autocmd({'CursorMovedI', 'CursorMoved'}, {
-    group = group_id,
+    group = gid,
     buffer = bufnr,  -- 对指定 buffer 有效
     callback = function(args)
       if not last_results.bufnr then
@@ -229,7 +229,7 @@ M.setup = function(client, bufnr)
   -- cursor 离开 window 时清除 references highlight
   -- 主要是用于进入了没有 lsp 的 buffer
   vim.api.nvim_create_autocmd({'WinLeave'}, {
-    group = group_id,
+    group = gid,
     buffer = bufnr,  -- 对指定 buffer 有效
     callback = function(args)
       vim.lsp.util.buf_clear_references(bufnr)
@@ -240,7 +240,7 @@ M.setup = function(client, bufnr)
 
   -- 所有支持 document_highlight 的 lsp 都退出了, 则禁止发送请求
   vim.api.nvim_create_autocmd({'LspDetach'}, {
-    group = group_id,
+    group = gid,
     buffer = bufnr,  -- 对指定 buffer 有效
     callback = function(args)
       local clients = vim.lsp.get_clients({
@@ -249,7 +249,7 @@ M.setup = function(client, bufnr)
       })
       if #clients <= 1 then
         vim.lsp.util.buf_clear_references(bufnr)
-        vim.api.nvim_del_augroup_by_id(group_id)
+        vim.api.nvim_del_augroup_by_id(gid)
         last_results = {}
       end
     end,
@@ -259,12 +259,12 @@ M.setup = function(client, bufnr)
   -- 保底操作: bdelete buffer 的时会触发 LspDetach
   -- buffer 被 delete 时清除 references highlight, 同时删除整个 augroup
   vim.api.nvim_create_autocmd({'BufDelete', 'BufWipeout'}, {
-    group = group_id,
+    group = gid,
     once = true,
     buffer = bufnr,  -- 对指定 buffer 有效
     callback = function(args)
       vim.lsp.util.buf_clear_references(bufnr)
-      vim.api.nvim_del_augroup_by_id(group_id)
+      vim.api.nvim_del_augroup_by_id(gid)
       last_results = {}
     end,
     desc = "LSP: delete documentHighlight augroup",
