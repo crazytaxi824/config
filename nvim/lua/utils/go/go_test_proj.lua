@@ -16,7 +16,10 @@ local M = {}
 ---@param mode 'run'|'bench'
 M.go_test_proj = function(mode)
   -- 排序
-  local select = vim.iter({go_none.list, go_cover.list}):flatten():totable()
+  ---@type string[]
+  local select = {}
+  vim.list_extend(select, go_none.list)
+  vim.list_extend(select, go_cover.list)
 
   ---@type table<string, GoTestFlag>
   local test_flags = vim.tbl_deep_extend('force', go_none.flags, go_cover.flags)

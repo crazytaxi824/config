@@ -165,7 +165,11 @@ local function gen_term_opts(dir)
 
   return function(opts)
     ---@type string[]
-    local cmd = vim.iter({ go_test, gen_extra_args(dir, opts.flag), utils.mode_args(opts) }):flatten():totable()
+    local cmd = {}
+    vim.list_extend(cmd, go_test)
+    vim.list_extend(cmd, gen_extra_args(dir, opts.flag))
+    vim.list_extend(cmd, utils.mode_args(opts))
+
     return cmd, {
       cwd = opts.go_list.Root,
       on_exit = on_exit(opts, dir),

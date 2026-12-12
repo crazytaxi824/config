@@ -17,7 +17,10 @@ local M = {
 
       term_opts = function(opts)
         ---@type string[]
-        local cmd = vim.iter({go_test, utils.mode_args(opts)}):flatten():totable()
+        local cmd = {}
+        vim.list_extend(cmd, go_test)
+        vim.list_extend(cmd, utils.mode_args(opts))
+
         return cmd, {
           cwd = opts.go_list.Root,
         }

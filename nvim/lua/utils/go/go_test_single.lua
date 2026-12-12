@@ -47,7 +47,10 @@ function M.go_test_single_func(profile)
   -- profile: choose [pprof]
   if mode == 'run' or mode == 'bench' then
     -- 排序
-    local select = vim.iter({go_pprof.list, go_cover.list}):flatten():totable()
+    ---@type string[]
+    local select = {}
+    vim.list_extend(select, go_pprof.list)
+    vim.list_extend(select, go_cover.list)
 
     ---@type table<string, GoTestFlag>
     local test_flags = vim.tbl_deep_extend('force', go_pprof.flags, go_cover.flags)

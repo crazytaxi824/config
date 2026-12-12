@@ -13,7 +13,11 @@ local go_test = {'go', 'test', '-count=1', '-v'}
 local function gen_term_opts(fuzztime)
   return function(opts)
     ---@type string[]
-    local cmd = vim.iter({go_test, '-fuzztime', fuzztime, utils.mode_args(opts)}):flatten():totable()
+    local cmd = {}
+    vim.list_extend(cmd, go_test)
+    vim.list_extend(cmd, { '-fuzztime', fuzztime })
+    vim.list_extend(cmd, utils.mode_args(opts))
+
     return cmd, {
       cwd = opts.go_list.Root,
     }
@@ -38,12 +42,17 @@ local M = {
 
       term_opts = function(opts)
         -- VVI: 这里不能使用 vim.ui.input(), 因为是异步函数. vim.fn.input() 是同步函数.
-        local fuzz_time = vim.fn.input('Input -fuzztime (1h20m30s|1000x): ')
-        if fuzz_time == '' then
+        local fuzztime = vim.fn.input('Input -fuzztime (1h20m30s|1000x): ')
+        if fuzztime == '' then
           return nil, {}  -- cmd 为 nil, go_test() 不会执行
         end
 
-        local cmd = vim.iter({ go_test, '-fuzztime', fuzz_time, utils.mode_args(opts) }):flatten():totable()
+        ---@type string[]
+        local cmd = {}
+        vim.list_extend(cmd, go_test)
+        vim.list_extend(cmd, { '-fuzztime', fuzztime })
+        vim.list_extend(cmd, utils.mode_args(opts))
+
         return cmd, {
           cwd = opts.go_list.Root,
         }

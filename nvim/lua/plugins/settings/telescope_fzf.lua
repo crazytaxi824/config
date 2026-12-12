@@ -58,6 +58,17 @@ local my_action = transform_mod({
 
 -- }}}
 
+-- vim grep args
+local vimgrep_args = {
+  "rg",
+  "--color=never",    -- VVI: 必须为 never
+  "--sort=path",      -- ascending sort
+  "--follow",         -- descend into symlinked directories.
+  "--vimgrep",        -- --no-heading,--with-filename,--line-number,--column
+  "--only-matching",  -- only print matched text, 也可以使用 "--trim" 打印整行内容.
+  "--smart-case",     -- 如果有大写则 case sensitive, 如果全小写则 ignore case.
+}
+
 -- `:help telescope.setup()`
 telescope.setup {
   defaults = {
@@ -95,15 +106,7 @@ telescope.setup {
     sorting_strategy = "ascending",  -- ascending | descending(*) - descending 在 prompt_position = "bottom" 时候用.
 
     -- rg defaults, `:help telescope.defaults.vimgrep_arguments`
-    vimgrep_arguments = {
-      "rg",
-      "--color=never",    -- VVI: 必须为 never
-      "--sort=path",      -- ascending sort
-      "--follow",         -- descend into symlinked directories.
-      "--vimgrep",        -- --no-heading,--with-filename,--line-number,--column
-      "--only-matching",  -- only print matched text, 也可以使用 "--trim" 打印整行内容.
-      "--smart-case",     -- 如果有大写则 case sensitive, 如果全小写则 ignore case.
-    },
+    vimgrep_arguments = vimgrep_args,
 
     -- `:help telescope.defaults.mappings`         - 默认 key mapping 也能使用
     -- `:help telescope.defaults.default_mappings` - 只使用自定义 key mapping
@@ -267,15 +270,19 @@ vim.api.nvim_create_autocmd("User", {
 -- }}}
 
 -- highlights -------------------------------------------------------------------------------------
-vim.api.nvim_set_hl(0, "TelescopeMatching", {reverse = true})
+vim.api.nvim_set_hl(0, "TelescopeMatching", { reverse=true })
 
 -- VVI: 自定义 picker -----------------------------------------------------------------------------
 -- Rg command ----------------------------------------------------------------- {{{
 -- 基于 telescope.builtin.grep_string() 修改
 -- https://github.com/nvim-telescope/telescope.nvim/blob/master/lua/telescope/builtin/__files.lua
+--- @param additional_args string[]
 local function my_rg_picker(additional_args)
-  -- args 是一个 cmd list, eg: {'rg', '-w', '-s', 'filepath'}
-  local args = vim.iter({conf.vimgrep_arguments, additional_args}):flatten():totable()
+  -- args 是一个 cmd list, eg: { 'rg', '-w', '-s', 'filepath' }
+  ---@type string[]
+  local args = {}
+  vim.list_extend(args, vimgrep_args)
+  vim.list_extend(args, additional_args)
 
   -- VVI: gen_from_vimgrep() 是 preview file 的必要设置.
   -- opts 其他参数可以查看 `:help grep_string()`
