@@ -37,7 +37,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- restart lsp when ".nvim/lsp.json" changes
-local lsp_gid = vim.api.nvim_create_augroup("my_lsp_settings", {clear=true})
+local lsp_gid = vim.api.nvim_create_augroup("my_lsp_settings", { clear=true })
 -- reload local lsp settings
 vim.api.nvim_create_autocmd({'BufWritePost'}, {
   group = lsp_gid,
