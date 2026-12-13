@@ -37,7 +37,8 @@ end
 local plugins = {
   {
     "folke/lazy.nvim",
-    version = "*",
+    -- version = "*",
+    commit = "306a055",
 
     -- NOTE: 使用 'event', 'cmd', 'ft', 'keys' 的时候, lazy 默认为 true.
     lazy = false,
@@ -188,7 +189,7 @@ local plugins = {
   {
     "L3MON4D3/LuaSnip", -- snippet engine, for "cmp_luasnip", 会创建几个 [Scratch] buffer
     -- version = "v2.*",
-    commit = "0abc8f3",
+    commit = "8f449f0",
     -- for placeholder transformation
     -- https://code.visualstudio.com/docs/editor/userdefinedsnippets#_variable-transforms
     build = "make install_jsregexp",
@@ -237,7 +238,7 @@ local plugins = {
 
   {
     "stevearc/conform.nvim",
-    commit = "016802d",
+    commit = "d016443",
     config = function() require("plugins.settings.formatter_conform") end,
 
     event = "BufWritePre",
@@ -287,7 +288,7 @@ local plugins = {
   -- Debug tools 安装 ------------------------------------------------------------------------------
   {
     "mfussenegger/nvim-dap",  -- core debug tool
-    commit = "cfa2d58",
+    commit = "844fb68",
     config = function() require("plugins.settings.debug.nvim_dap") end,
 
     cmd = { 'Debug', 'DapToggleBreakpoint', 'DapContinue' },
@@ -354,7 +355,7 @@ local plugins = {
   {
     "lewis6991/gitsigns.nvim",
     -- version = "v2.*",
-    commit = "8ea60d7",
+    commit = "18afa45",
     config = function() require("plugins.settings.git_signs") end,
     dependencies = { "folke/trouble.nvim" },
 
@@ -389,7 +390,7 @@ local plugins = {
 
   {
     "folke/trouble.nvim",
-    commit = "bd67efe",
+    commit = "2013559",
     config = function() require("plugins.settings.trouble_list") end,
 
     event = "VeryLazy",
