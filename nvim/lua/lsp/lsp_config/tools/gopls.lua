@@ -11,6 +11,10 @@ return {
     semanticTokens = true,  -- 默认 false.
   },
 
+  cmd_env = {
+    GOEXPERIMENT = "runtimesecret,simd",  -- go v1.27
+  },
+
   -- https://github.com/golang/tools/blob/master/gopls/doc/settings.md
   settings = {
     gopls = {
