@@ -76,7 +76,7 @@ local keymaps = {
     -- default <ESC> function
     -- local esc = vim.api.nvim_replace_termcodes('<ESC>', true, false, true)
     -- vim.api.nvim_feedkeys(esc, 'n', false)
-    vim.fn.feedkeys("\\<ESC>", 'n')
+    vim.fn.feedkeys(vim.keycode('<ESC>'), 'n')
   end, opt, "which_key_ignore"},
 
   -- common use -----------------------------------------------------------------------------------

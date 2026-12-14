@@ -48,7 +48,9 @@ cmp.setup {
 
       draw = {
         -- https://cmp.saghen.dev/configuration/completion.html#available-components
-        columns = { { "kind_icon" }, { "label", "source_name", gap=2 } },
+        -- kind_icon | kind | label | label_description | source_name | source_id
+        -- source_id: 全小写 (lsp, path ...), source_name: (LSP, Path ...)
+        columns = { { "kind_icon" }, { "label", "source_id", gap=2 } },
 
         components = {
           label = {
@@ -59,10 +61,10 @@ cmp.setup {
             width = { fill=true, max=60 },  -- max width for menu window
           },
 
-          source_name = {
+          source_id = {
             text = function(ctx)
-              local sname = string.format("%-4s", ctx.source_name:sub(1, 4)):gsub(" ", "~")
-              return string.format('[%s]', sname)
+              local s_id = string.format("%-4s", ctx.source_id:sub(1, 4)):gsub(" ", "~")
+              return string.format('[%s]', s_id)
             end,
           },
         },
@@ -103,6 +105,7 @@ cmp.setup {
     ['<S-Tab>'] = { 'snippet_backward', 'fallback' },
 
     ['<CR>'] = { 'select_and_accept', 'fallback' },
+    ['<ESC>'] = { 'cancel', 'fallback' },
   },
 
   -- cmdline completion ----------------------------------------------
@@ -110,8 +113,30 @@ cmp.setup {
     enabled = true,
     keymap = {
       preset = 'inherit',
+      ['<CR>']  = { 'fallback' },
+
+      ['<ESC>'] = {
+        function(bcmp)
+          -- DOCS: https://github.com/saghen/blink.cmp/blob/main/lua/blink/cmp/init.lua  -- {{{
+          -- is_visible(): Checks if the completion menu or ghost text is visible
+          -- is_active():  Checks if the completion list is active
+          -- is_menu_visible(): Checks if the completion menu (window) is visible
+          -- is_documentation_visible(): Checks if the documentation window is visible
+          -- is_ghost_text_visible(): Checks if the ghost text is visible
+          -- }}}
+          if bcmp.is_menu_visible() then  -- bcmp.is_active(), bcmp.
+            bcmp.cancel()
+          else
+            -- 退出 cmdline 模式
+            -- VVI: 不能在 cmdline 中使用 'fallback'
+            vim.fn.feedkeys(vim.keycode('<C-c>'), 'n')
+          end
+        end,
+      },
     },
-    completion = { menu = { auto_show = true } },
+    completion = {
+      menu = { auto_show = true },
+    },
   },
 
   appearance = {
