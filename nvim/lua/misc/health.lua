@@ -109,7 +109,7 @@ end
 
 ---@type string[]
 local funcs_list = {
-  'require("cmp").core.reset',
+  -- 'require("cmp").core.reset',
   'require("luasnip").unlink_current',
   'require("telescope.pickers").new',
   'require("telescope.finders").new_table',
