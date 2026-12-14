@@ -132,59 +132,72 @@ local plugins = {
 
   -- Auto Completion -------------------------------------------------------------------------------
   {
-    "hrsh7th/nvim-cmp",
-    commit = "fe29aba",
-    config = function() require("plugins.settings.cmp_completion") end,
+    "saghen/blink.cmp",
+    version = "1.*",
+    config = function() require("plugins.settings.cmp_blink") end,
     dependencies = {
-      -- VVI: 只有 "cmp-nvim-lsp" 不需要在 "nvim-cmp" 之后加载, 其他 module 都需要在 "nvim-cmp" 之后再加载, 否则报错.
-      -- cmp-buffer, cmp-path, cmp-cmdline 加载时会自动 require("nvim-cmp"), 导致 nvim-cmp 提前加载.
-      "hrsh7th/cmp-nvim-lsp",  -- lsp 提供的代码补全
-      "hrsh7th/cmp-buffer",  -- 当前 buffer 中有的 word
-      "hrsh7th/cmp-path",  -- filepath 补全
-      "hrsh7th/cmp-cmdline", -- command and search 补全
-
-      "saadparwaiz1/cmp_luasnip",  -- snippets
+      "rafamadriz/friendly-snippets",
+      "L3MON4D3/LuaSnip",
     },
 
     event = { "InsertEnter", "CmdlineEnter" },
   },
 
-  -- 以下是 "nvim-cmp" 的 module 插件, 在 nvim-cmp.setup() 中启用的插件.
-  {
-    "hrsh7th/cmp-nvim-lsp",  -- LSP source for nvim-cmp
-    commit = "cd4ee08",
 
-    lazy = true,  -- nvim-lspconfig 加载时自动加载. VVI: 必须在 vim.lsp.enable() 之前加载, 否则无法提供代码补全.
-  },
-
-  {
-    "hrsh7th/cmp-buffer",  -- 当前 buffer 中有的 word
-    commit = "b74fab3",
-
-    lazy = true,  -- nvim-cmp 加载时自动加载.
-  },
-
-  {
-    "hrsh7th/cmp-path",  -- filepath 补全
-    commit = "c642487",
-
-    lazy = true,  -- nvim-cmp 加载时自动加载.
-  },
-
-  {
-    "hrsh7th/cmp-cmdline",
-    commit = "d126061",
-
-    lazy = true,  -- nvim-cmp 加载时自动加载.
-  },
-
-  {
-    "saadparwaiz1/cmp_luasnip",  -- Snippets source for nvim-cmp
-    commit = "98d9cb5",
-    dependencies = {"L3MON4D3/LuaSnip"},  -- snippets content
-
-    lazy = true,  -- nvim-cmp 加载时自动加载.
-  },
+  -- {
+  --   "hrsh7th/nvim-cmp",
+  --   commit = "fe29aba",
+  --   config = function() require("plugins.settings.cmp_completion") end,
+  --   dependencies = {
+  --     -- VVI: 只有 "cmp-nvim-lsp" 不需要在 "nvim-cmp" 之后加载, 其他 module 都需要在 "nvim-cmp" 之后再加载, 否则报错.
+  --     -- cmp-buffer, cmp-path, cmp-cmdline 加载时会自动 require("nvim-cmp"), 导致 nvim-cmp 提前加载.
+  --     "hrsh7th/cmp-nvim-lsp",  -- lsp 提供的代码补全
+  --     "hrsh7th/cmp-buffer",  -- 当前 buffer 中有的 word
+  --     "hrsh7th/cmp-path",  -- filepath 补全
+  --     "hrsh7th/cmp-cmdline", -- command and search 补全
+  --
+  --     "saadparwaiz1/cmp_luasnip",  -- snippets
+  --   },
+  --
+  --   event = { "InsertEnter", "CmdlineEnter" },
+  -- },
+  --
+  -- -- 以下是 "nvim-cmp" 的 module 插件, 在 nvim-cmp.setup() 中启用的插件.
+  -- {
+  --   "hrsh7th/cmp-nvim-lsp",  -- LSP source for nvim-cmp
+  --   commit = "cd4ee08",
+  --
+  --   lazy = true,  -- nvim-lspconfig 加载时自动加载. VVI: 必须在 vim.lsp.enable() 之前加载, 否则无法提供代码补全.
+  -- },
+  --
+  -- {
+  --   "hrsh7th/cmp-buffer",  -- 当前 buffer 中有的 word
+  --   commit = "b74fab3",
+  --
+  --   lazy = true,  -- nvim-cmp 加载时自动加载.
+  -- },
+  --
+  -- {
+  --   "hrsh7th/cmp-path",  -- filepath 补全
+  --   commit = "c642487",
+  --
+  --   lazy = true,  -- nvim-cmp 加载时自动加载.
+  -- },
+  --
+  -- {
+  --   "hrsh7th/cmp-cmdline",
+  --   commit = "d126061",
+  --
+  --   lazy = true,  -- nvim-cmp 加载时自动加载.
+  -- },
+  --
+  -- {
+  --   "saadparwaiz1/cmp_luasnip",  -- Snippets source for nvim-cmp
+  --   commit = "98d9cb5",
+  --   dependencies = {"L3MON4D3/LuaSnip"},  -- snippets content
+  --
+  --   lazy = true,  -- nvim-cmp 加载时自动加载.
+  -- },
 
   {
     "L3MON4D3/LuaSnip", -- snippet engine, for "cmp_luasnip", 会创建几个 [Scratch] buffer
@@ -209,7 +222,7 @@ local plugins = {
     "windwp/nvim-autopairs",
     commit = "3172f40",
     config = function() require("plugins.settings.autopairs") end,
-    dependencies = { "hrsh7th/nvim-cmp" },  -- cmp.event:on() 设置.
+    -- dependencies = { "hrsh7th/nvim-cmp" },  -- cmp.event:on() 设置.
 
     event = "InsertEnter",
   },
@@ -220,9 +233,9 @@ local plugins = {
     "neovim/nvim-lspconfig",  -- 官方 LSP 引擎
     -- commit = "d88ae66",
     config = function() require("lsp.lsp_config") end,
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",  -- VVI: vim.lsp.enable() 必须在 cmp_nvim_lsp 之后加载, 否则无法提供代码补全.
-    },
+    -- dependencies = {
+    --   "hrsh7th/cmp-nvim-lsp",  -- VVI: vim.lsp.enable() 必须在 cmp_nvim_lsp 之后加载, 否则无法提供代码补全.
+    -- },
 
     lazy = false,
   },

@@ -60,10 +60,10 @@ Nerd_icons = {
 
     -- 不常用
     TypeParameter = { text="tparam", icon=" " },  --   󰊄 -- "type"
-    Constructor   = { text="constr", icon=" " },  --   ⚙ -- 绝大多数主流语言服务器(如 tsserver, pyright, clangd)为了减少补全列表的视觉干扰, 默认直接把构造函数合并到了 Class 图标里.
+    Constructor   = { text="constr", icon="󰒓 " },  --  󰒓  ⚙ -- 绝大多数主流语言服务器(如 tsserver, pyright, clangd)为了减少补全列表的视觉干扰, 默认直接把构造函数合并到了 Class 图标里.
     Color         = { text="color",  icon=" " },  -- 󰸌 󰏘  󱥚 󱍜 󰢵
     Reference     = { text="ref",    icon=" " },  --  󰌹  
-    Event         = { text="event",  icon=" " },  --  󰃯   󰧓 󰸗
+    Event         = { text="event",  icon=" " },  --  󱐋 󰃯   󰧓 󰸗
   },
 
   -- ▗▄▖  ▄▄▄  ┌─┐  ╭─╮  ╔═╗

@@ -10,24 +10,7 @@ local M = {}
 M.flags = { debounce_text_changes = 500 }   -- 默认 150.
 
 -- capabilities -----------------------------------------------------------------------------------
--- VVI: lspconfig 必须在 cmp_nvim_lsp 之后加载, 否则可能无法提供代码补全.
-local status_ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
-if not status_ok then
-  -- "cmp_nvim_lsp" 不存在的情况, 可以使用 lsp 功能, 但是无法提供 lsp 代码补全.
-  Notify({
-    '"cmp_nvim_lsp" can NOT be loaded when setup lsp.capabilities.',
-    'LSP Auto-Completion may NOT be able to use.',
-  }, 'WARN')
-
-  -- lspconfig default_config 中 capabilities 有默认设置.
-  -- https://github.com/neovim/nvim-lspconfig/blob/master/lua/lspconfig/util.lua
-  M.capabilities = vim.lsp.protocol.make_client_capabilities()
-else
-  -- "cmp_nvim_lsp" 存在的情况, 可以使用 lsp 功能, 也可以提供 lsp 代码补全.
-  -- https://github.com/hrsh7th/cmp-nvim-lsp#setup
-  local cmp_capabilities = cmp_nvim_lsp.default_capabilities()
-  M.capabilities = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), cmp_capabilities)
-end
+M.capabilities = vim.lsp.protocol.make_client_capabilities()
 
 -- lsp_fold 设置
 -- https://github.com/kevinhwang91/nvim-ufo
