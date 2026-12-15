@@ -42,7 +42,7 @@ cmp.setup {
     },
 
     menu = {
-      -- enabled = true,
+      enabled = true,
       -- auto_show = true,
 
       min_width = 15,
