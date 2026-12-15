@@ -44,7 +44,7 @@
       "gdlint"
     ],
     "name": "gdtoolkit",
-    "version": "4.5.0"
+    "version": "4.8.0"
   },
   {
     "cmds": [
@@ -118,7 +118,7 @@
     ],
     "lspconfig": "lua_ls",
     "name": "lua-language-server",
-    "version": "3.19.2"
+    "version": "3.19.4"
   },
   {
     "cmds": [
@@ -171,7 +171,7 @@
     ],
     "lspconfig": "stylua",
     "name": "stylua",
-    "version": "v2.6.0"
+    "version": "v2.7.0"
   },
   {
     "cmds": [
