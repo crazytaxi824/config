@@ -42,7 +42,9 @@ cmp.setup {
     },
 
     menu = {
-      auto_show = true,
+      -- enabled = true,
+      -- auto_show = true,
+
       min_width = 15,
       max_height = 10,
 
@@ -71,20 +73,21 @@ cmp.setup {
       },
     },
 
-    -- documentation = {
-    --   auto_show = true,
-    --
-    --   window = {
-    --     min_width = 10,
-    --     max_width = 80,
-    --     max_height = 20,
-    --
-    --     direction_priority = {
-    --       menu_north = { "e", "w", "n", "s" },
-    --       menu_south = { "e", "w", "n", "s" },
-    --     },
-    --   },
-    -- },
+    documentation = {
+      -- auto_show = true,
+
+      window = {
+        min_width = 10,
+        max_width = 80,
+        max_height = 20,
+        border = {"", "", "", "▕", "", "", "", "▏"},  -- 只显示左右 border, `:help nvim_open_win()`
+
+        direction_priority = {
+          menu_north = { "e", "w", "n", "s" },
+          menu_south = { "e", "w", "n", "s" },
+        },
+      },
+    },
   },
 
   keymap = {
